@@ -95,7 +95,9 @@ fn initial_position_deep() {
 
 #[test]
 fn max_moves_position() {
-    assert_eq!(perft_sfen(MAX_MOVES_SFEN, 1), 593);
+    let moves = perft_sfen(MAX_MOVES_SFEN, 1);
+    assert_eq!(moves, 593);
+    assert_eq!(moves, MAX_LEGAL_MOVES as u64);
     assert_eq!(perft_sfen(MAX_MOVES_SFEN, 2), 105677);
 }
 

@@ -1,9 +1,7 @@
 //! Crate internals re-exposed for `benches/` (`_bench-internals` feature).
 //!
 //! Not public API: hidden from docs, no stability guarantees. Wrapper
-//! functions are used because `pub use` of a `pub(crate)` item is not
-//! allowed (E0365); the wrapped signatures are exactly the slider-backend
-//! swap boundary plus the legality-test core.
+//! functions are used because `pub use` of a `pub(crate)` fn is not allowed.
 
 use shogi_core::{Color, Piece, Square};
 
@@ -30,10 +28,10 @@ pub fn attacks_of(piece: Piece, square: Square, occupied: Bitboard) -> Bitboard 
     crate::tables::attacks_of(piece, square, occupied)
 }
 
-/// The individual M4 slider backends, for the A/B comparison that decides
-/// which one `lance_attacks` / `bishop_attacks` / `rook_attacks` above
-/// actually call. Every backend is measurable in a single run, so the
-/// bake-off does not depend on rebuilding under different feature flags.
+/// The individual slider backends, for the A/B comparison that decides
+/// which one `bishop_attacks` / `rook_attacks` above actually call. Every
+/// backend is measurable in a single run, so the bake-off does not depend on
+/// rebuilding under different feature flags.
 pub mod backends {
     use shogi_core::Square;
 

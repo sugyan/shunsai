@@ -1,8 +1,5 @@
 //! Const attack, ray, between, line and zone tables.
 //!
-//! Slider attacks are not here — [`crate::sliders`] owns them, and this
-//! module re-exports whichever backend is live.
-//!
 //! The table builders work on raw [`Square::array_index`] arithmetic rather
 //! than [`Square::shift`], which is not a `const fn`. Every const table is
 //! checked against a `Square`-based reference implementation in the tests
@@ -547,7 +544,7 @@ pub(crate) fn forced_promotion_zone(piece: Piece) -> Bitboard {
 }
 
 // Slider attacks live in `crate::sliders`, which is the swap boundary for
-// the M4 backends; these are the crate-wide entry points.
+// the slider backends; these are the crate-wide entry points.
 pub(crate) use crate::sliders::active::{bishop_attacks, rook_attacks};
 pub(crate) use crate::sliders::lance_attacks;
 

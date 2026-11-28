@@ -1,6 +1,5 @@
-//! Internal attack primitives (the M4 optimization swap boundary) measured
-//! in isolation, via the `_bench-internals` feature:
-//! `cargo bench --features _bench-internals`.
+//! Internal attack primitives measured in isolation, via the
+//! `_bench-internals` feature: `cargo bench --features _bench-internals`.
 //!
 //! Each id sweeps all 81 squares of the three fixed positions with their
 //! real occupancy, so Elements = calls and throughput is calls/sec.
@@ -60,9 +59,10 @@ fn bench_internals(c: &mut Criterion) {
         })
     });
 
-    // The M4 bake-off: each backend measured on the same sweep, in one run.
-    // `bishop-attacks` / `rook-attacks` above track whichever backend is
-    // live, so these per-backend ids are what the adoption decision reads.
+    // The slider-backend bake-off: each backend measured on the same sweep,
+    // in one run. `bishop-attacks` / `rook-attacks` above track whichever
+    // backend is live, so these per-backend ids are what the adoption
+    // decision reads.
     macro_rules! bench_backend {
         ($name:literal, $module:ident) => {
             group.bench_function(concat!("bishop-attacks-", $name), |b| {

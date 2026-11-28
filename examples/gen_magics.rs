@@ -34,8 +34,9 @@ use std::path::Path;
 /// `cargo run` does not matter.
 const OUTPUT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/src/sliders/magics.rs");
 
-/// splitmix64 (public-domain algorithm by Sebastiano Vigna); the fixed seed
-/// keeps the generated file byte-identical across runs.
+/// SplitMix64: Steele, Lea and Flood's generator, as in Sebastiano Vigna's
+/// public-domain `splitmix64.c`. The fixed seed keeps the generated file
+/// byte-identical across runs.
 fn splitmix64(state: &mut u64) -> u64 {
     *state = state.wrapping_add(0x9e37_79b9_7f4a_7c15);
     let mut z = *state;
@@ -198,7 +199,7 @@ fn emit(out: &mut String, name: &str, line: i8, state: &mut u64) {
 
 fn generate() -> String {
     let mut out = String::from(
-        "//! Magic multipliers for the magic slider backend (the M4 default).\n\
+        "//! Magic multipliers for the magic slider backend (the default).\n\
          //!\n\
          //! GENERATED FILE - do not edit by hand. Regenerate from the\n\
          //! repository with:\n\

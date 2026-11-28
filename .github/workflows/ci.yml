@@ -40,14 +40,11 @@ jobs:
       - run: cargo test --features slider-qugiy
       # Compile the criterion benches; never run/measure them in CI.
       - run: cargo bench --no-run --features _bench-internals
-      # The magic multipliers are the one generated file in the tree. Re-run
-      # the search (~0.4 s) and fail if it disagrees, so "these constants are
-      # our own generator's output" stays a checked property rather than a
-      # claim. Whether each multiplier *works* is asserted at compile time.
+      # Fails if `src/sliders/magics.rs` is not what `examples/gen_magics.rs`
+      # generates; that example's module doc says why CI runs it.
       - run: cargo run --example gen_magics -- --check
-      # Doc comments are the one thing a comments-only change can break, and
-      # rustdoc is the only tool that notices. Twice, as with clippy: once
-      # reaching the feature-gated modules, once as docs.rs renders it.
+      # Twice, as with clippy: once reaching the feature-gated modules, once
+      # with the default features alone, which is what docs.rs builds.
       - run: RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --document-private-items --features _bench-internals
       - run: RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --document-private-items
       # What crates.io would receive. Fails only on an `include` that drops a
@@ -55,7 +52,8 @@ jobs:
       # or bench target is a warning cargo exits 0 on.
       - run: cargo publish --dry-run
 
-  # Deep perft (initial position depth 5/6) is #[ignore]d in the normal run.
+  # Every `#[ignore]`d test, which the normal run skips: the deep perft values
+  # in `tests/perft.rs`.
   perft-deep:
     runs-on: ubuntu-latest
     steps:

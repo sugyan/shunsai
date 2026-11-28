@@ -1,11 +1,11 @@
-//! Slider attacks — the M4 optimization swap boundary.
+//! Slider attacks — the backend swap boundary.
 //!
-//! Every backend implements the same three functions (`lance_attacks`,
-//! `bishop_attacks`, `rook_attacks`); `tables.rs` re-exports whichever one
-//! the feature flags select — at most one of them, or the build fails. The
-//! override backends are compiled only when something can reach them, which
-//! the tests always do, holding each against `naive`, the obviously-correct
-//! ray-walking reference.
+//! Every backend implements `bishop_attacks` and `rook_attacks`;
+//! `tables.rs` re-exports the pair from whichever backend the feature flags
+//! select — at most one of them, or the build fails. The override backends
+//! are compiled only when something can reach them, which the tests always
+//! do, holding each against `naive`, the obviously-correct ray-walking
+//! reference.
 //!
 //! ## Layout facts the fast backends exploit
 //!
@@ -111,7 +111,7 @@ pub(crate) mod qugiy;
 #[cfg(test)]
 mod tests;
 
-// Exactly one backend is live; `magic` is the one the M4 bake-off adopted.
+// Exactly one backend is live; `magic` is the one the backend bake-off adopted.
 // The `not(slider-naive)` on the last arm keeps `active` singly-defined when
 // both flags are set, so `compile_error!` above is the only diagnostic.
 #[cfg(not(any(feature = "slider-naive", feature = "slider-qugiy")))]

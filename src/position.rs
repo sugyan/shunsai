@@ -398,6 +398,7 @@ impl fmt::Debug for Position {
 }
 
 impl Default for Position {
+    /// The initial position, as [`Position::startpos`].
     fn default() -> Self {
         Self::startpos()
     }
