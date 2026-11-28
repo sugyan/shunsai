@@ -11,8 +11,7 @@ env:
   CARGO_TERM_COLOR: always
   # Same reason as ci.yml: `rust-version` turns on the MSRV-aware resolver, which
   # would resolve this crate's dependencies as of 1.88 rather than as a consumer
-  # gets them. cargo-semver-checks and the publish build should both see the
-  # graph the stable jobs test.
+  # gets them. The publish build should see the graph the stable jobs test.
   CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: allow
 
 jobs:

@@ -1,3 +1,9 @@
+[workspace]
+# release-plz runs cargo-semver-checks with no feature flags, and its heuristic
+# turns on both slider overrides, a combination `src/sliders.rs` refuses with
+# compile_error!. release-plz has no setting to pass the flags (release-plz#2291).
+semver_check = false
+
 [changelog]
 # The default parsers know `feat` and `fix` and sweep everything else into
 # "other" — which for this crate would put `perf` there, the type the project
