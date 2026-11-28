@@ -179,7 +179,6 @@ docs: split the design from the decision log
   change breaks the public API.
 - **A measured figure belongs in a commit subject.** The ban above is on *code comments*,
   which nothing re-checks; git holds a subject against the tree it described.
-- ⚠️ **The prefix decides the version, and `cargo-semver-checks` can only raise it.**
-  release-plz takes the bump from the log and asks semver-checks whether the compiled API
-  needs a larger one; it never lowers one the log asked for. So a mistyped prefix ships a
-  wrong version rather than a poor changelog line, and `!` is a guard `rinsai` depends on.
+- ⚠️ **The prefix decides the version.** release-plz takes the bump from the log, and its
+  API check is off (`release-plz.toml` says why), so a mistyped prefix ships a wrong version
+  rather than a poor changelog line, and `!` is a guard `rinsai` depends on.

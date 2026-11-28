@@ -377,10 +377,9 @@ real. Three things nothing in the repository can state or check:
   repository, so this is the only warning before a rename.
 - ⚠️ **A hand-published version has to be tagged before the next push to `main`**, or the
   release range is computed from the whole history. v0.1.0 did exactly that and proposed
-  0.2.0 while `cargo-semver-checks` reported the API compatible. **Nothing in CI notices
-  this**; the release PR is the only place it shows.
+  0.2.0. **Nothing in CI notices this**; the release PR is the only place it shows.
 - ⚠️ **A stray `!` ships a wrong version, not a bad changelog line.** release-plz takes the
-  bump from the log and only ever raises it. `!` is a guard `rinsai` depends on.
+  bump from the log. `!` is a guard `rinsai` depends on.
 
 `v0.1.0` is tagged at [`7e569f8`](https://github.com/sugyan/shunsai/commit/7e569f8) rather
 than at what shipped: `main` allows squash merges only, so the published tarball's commit
