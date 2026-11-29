@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.4](https://github.com/sugyan/shunsai/compare/v0.1.3...v0.1.4) - 2026-11-29
+
+### Documentation
+
+- say only generated MoveSets are never empty, stop citing an unshipped test, and document Position's Default ([#71](https://github.com/sugyan/shunsai/pull/71))
+
+### Internal
+
+- turn off release-plz's semver check, which cannot build the crate with both slider overrides on ([#69](https://github.com/sugyan/shunsai/pull/69))
+- bump release-plz/action to v0.5.148, dropping the git-url-parse that fails to build on Rust 1.100 ([#67](https://github.com/sugyan/shunsai/pull/67))
+
 ## [0.1.3](https://github.com/sugyan/shunsai/compare/v0.1.2...v0.1.3) - 2026-11-02
 
 ### Added
