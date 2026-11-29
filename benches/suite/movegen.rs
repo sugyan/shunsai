@@ -1,8 +1,8 @@
 //! `legal_moves()` cost per position: the fixed positions of BENCHMARKS.md
 //! plus the sampled real-game fixture (`benches/positions/sampled-v1.sfen`).
 //!
-//! The plain ids measure the M1 allocating `Vec` API; the `-cb` ids measure
-//! the M3 callback API on the same work (bench ids are append-only, see
+//! The plain ids measure the allocating `Vec` API; the `-cb` ids measure
+//! the callback API on the same work (bench ids are append-only, see
 //! BENCHMARKS.md).
 //!
 //! The `-cb` variants sum `MoveSet::len()`, which is the callback API's

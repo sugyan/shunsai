@@ -253,12 +253,13 @@ game of shogi reaches — and not enough: the side to move's untracked king woul
 moved as an ordinary piece, into check, and `undo_move` would not restore which king is
 tracked.
 
-### Why does the pawn-drop-mate simulation not clone, and what guards it?
+### Why does the pawn-drop-mate simulation have its own `with_drop`, and what guards the exclusion?
 
-Removing the clone is what made generation allocate nothing
-([`4a17c50`](https://github.com/sugyan/shunsai/commit/4a17c50)). `with_drop` survives
-rather than folding into clone-and-`do_move`: it touches the hot path, so deleting it wants
-its own measurement.
+[`4a17c50`](https://github.com/sugyan/shunsai/commit/4a17c50) wrote `with_drop` so the
+simulation would not allocate, a reason that left with the undo history in
+[`e039cd7`](https://github.com/sugyan/shunsai/commit/e039cd7). `with_drop` survives rather
+than folding into clone-and-`do_move`: that touches the hot path, so deleting it wants its
+own measurement.
 
 ⚠️ **What covers pawn-drop-mate exclusion is thinner than it looks.** No default-depth perft
 value reaches it; the deep one that does is `#[ignore]`d, and `main`'s ruleset does not
@@ -360,7 +361,8 @@ has the reachability analysis. Not taken, and never committed:
   hold the narrow build, and the narrow arm is the panic.
 
 **Reopens if** the `.rodata` cost binds: narrowing `MAX_HAND_COUNT` drops keys without
-moving any it keeps, and lowers `Position::new`'s bound with it.
+moving any it keeps, and lowers `Position::new`'s bound with it — a panic on counts 0.1.3
+handles correctly, which no API check sees, so it takes `!`.
 
 ## Packaging and releasing
 
@@ -424,20 +426,15 @@ at all, not that the flag selects the backend it names.
 
 ### What does the provenance scan establish, and what does it not?
 
-It found no verbatim reuse, every hit accounted for
-([`446c6b5`](https://github.com/sugyan/shunsai/commit/446c6b5)). **The scan itself lives in
-the local-only benchmarks repository**, because it cannot run without the GPL corpus.
+It backs the README's "No GPL-licensed code is reused" against verbatim reuse — a pasted
+table, a copied block. [`446c6b5`](https://github.com/sugyan/shunsai/commit/446c6b5) records
+the first run; [#66](https://github.com/sugyan/shunsai/issues/66) says the 0.1.3 one left the
+claim standing. ⚠️ **The defence against a transliteration that renamed as it went is the
+incremental history.**
 
-⚠️ **What it does not establish.** It rules out a pasted table and a copied block, which is
-the obligation. Being a trimmed-substring search rather than a similarity measure, it would
-not catch a transliteration that renamed as it went; the defence against that is the
-incremental history. **Re-run before each release** — the corpus moves.
-
-⚠️ **It is deliberately output-safe, and a re-implementation must keep that.** `grep -o`
-echoes the matched *pattern*, always ours, never the corpus line — so running it does not
-put GPL source in front of whoever, or whatever, reads the output. CLAUDE.md's top rule
-forbids the sessions writing this crate from reading those sources at all, which a scan
-that dumped matching lines would defeat.
+⚠️ **Whatever the scan's method, its output must never show a corpus line.** CLAUDE.md's
+top rule forbids the sessions writing this crate from reading the corpus at all, which a
+scan that dumped matching lines would defeat.
 
 ## Working in this repository
 

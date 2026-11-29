@@ -28,7 +28,7 @@ include = [
 # Not public API: no stability guarantees, never enable as a dependency.
 # The leading `_` is what keeps it off the docs.rs feature-flags page.
 _bench-internals = []
-# M4 slider-attack backend selection (see src/sliders/). The default is
+# Slider-attack backend selection (see `src/sliders.rs`). The default is
 # `magic`, which won the bake-off; each flag replaces it with a different
 # backend, so the two are mutually exclusive — enabling both is a build error
 # rather than a silent choice, and `--all-features` therefore does not build.

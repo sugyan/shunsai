@@ -14,8 +14,8 @@ const SEED_SFENS: &[&str] = &[
     "l6nl/5+P1gk/2np1S3/p1p4Pp/3P2Sp1/1PPb2P1P/P5GS1/R8/LN4bKL w GR5pnsg 1",
 ];
 
-/// splitmix64 (public-domain algorithm by Sebastiano Vigna); fixed seeds
-/// keep the playouts reproducible.
+/// SplitMix64: Steele, Lea and Flood's generator, as in Sebastiano Vigna's
+/// public-domain `splitmix64.c`. Fixed seeds keep the playouts reproducible.
 fn splitmix64(state: &mut u64) -> u64 {
     *state = state.wrapping_add(0x9e3779b97f4a7c15);
     let mut z = *state;

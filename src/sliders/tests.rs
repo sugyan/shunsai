@@ -11,7 +11,8 @@ use shogi_core::{Color, Square};
 use super::{lance_attacks, magic, naive, qugiy};
 use crate::bitboard::Bitboard;
 
-/// splitmix64 (public-domain algorithm by Sebastiano Vigna).
+/// SplitMix64: Steele, Lea and Flood's generator, as in Sebastiano Vigna's
+/// public-domain `splitmix64.c`.
 fn splitmix64(state: &mut u64) -> u64 {
     *state = state.wrapping_add(0x9e37_79b9_7f4a_7c15);
     let mut z = *state;

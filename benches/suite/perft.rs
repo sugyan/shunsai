@@ -9,7 +9,7 @@ use shunsai::Position;
 
 use crate::common;
 
-/// The M1 allocating `Vec` API (leaf bulk counting).
+/// The allocating `Vec` API (leaf bulk counting).
 fn perft(position: &mut Position, depth: u32) -> u64 {
     if depth == 0 {
         return 1;
@@ -27,8 +27,8 @@ fn perft(position: &mut Position, depth: u32) -> u64 {
     nodes
 }
 
-/// The M3 callback API, as `examples/perft.rs` uses it: leaf parents count
-/// straight off the destination bitboards and never build a `Move`.
+/// The callback API: leaf parents count straight off the destination
+/// bitboards and never build a `Move`.
 fn perft_cb(position: &mut Position, depth: u32) -> u64 {
     if depth == 0 {
         return 1;

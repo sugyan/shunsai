@@ -31,8 +31,7 @@ use crate::tables;
 
 /// The most legal moves a position has when both kings are on the board and
 /// it holds no more of any kind than a standard set: the move count of
-/// `R8/2K1S1SSk/4B4/9/9/9/9/9/1L1L1L3 b RBGSNLP3g3n17p 1`, asserted by
-/// `max_moves_position`.
+/// `R8/2K1S1SSk/4B4/9/9/9/9/9/1L1L1L3 b RBGSNLP3g3n17p 1`.
 ///
 /// An upper bound for every such position, so a move buffer sized from it
 /// never grows there; [`Position::legal_moves`] sizes its own `Vec` from it.
@@ -43,12 +42,12 @@ use crate::tables;
 /// overflows there.
 pub const MAX_LEGAL_MOVES: usize = 593;
 
-/// A group of legal moves that share an origin, as handed to
-/// [`Position::generate_moves`].
+/// A group of legal moves that share an origin, as
+/// [`Position::generate_moves`] passes them to its listener.
 ///
 /// Destinations arrive as bitboards rather than one [`Move`] at a time, so
 /// a caller that only needs to count them (perft, mobility) never has to
-/// build a `Move` at all. A `MoveSet` is never empty.
+/// build a `Move` at all.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum MoveSet {
     /// Board moves of `piece` standing on `from`.
@@ -733,10 +732,6 @@ fn generate_drops(
 /// Whether dropping `piece` (a checking pawn) on `to` leaves the opponent
 /// with no legal moves. The pawn checks from an adjacent square, so the
 /// opponent cannot block and no recursive pawn-drop arises.
-///
-/// [`Position::with_drop`] rather than clone-and-`do_move`: the simulated
-/// position is thrown away, so it needs no undo history — and carrying one
-/// made this the only allocating step in move generation.
 fn is_pawn_drop_mate(position: &Position, piece: Piece, to: Square) -> bool {
     !position.with_drop(piece, to).has_legal_moves()
 }

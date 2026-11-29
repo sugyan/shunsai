@@ -44,8 +44,8 @@ const MIN_IN_CHECK: usize = 8;
 const MAX_PER_GAME: usize = 3;
 const DEFAULT_SEED: u64 = 0x53554E5341492D31;
 
-/// splitmix64 (public-domain algorithm by Sebastiano Vigna), as in
-/// `tests/differential.rs`.
+/// SplitMix64: Steele, Lea and Flood's generator, as in Sebastiano Vigna's
+/// public-domain `splitmix64.c` and in `tests/differential.rs`.
 fn splitmix64(state: &mut u64) -> u64 {
     *state = state.wrapping_add(0x9e3779b97f4a7c15);
     let mut z = *state;
